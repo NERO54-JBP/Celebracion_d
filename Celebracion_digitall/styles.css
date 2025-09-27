@@ -1,0 +1,89 @@
+:root{
+  --bg:#0f1324;
+  --card:#ffffff;
+  --muted:#0071fc;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f1a94b 0%, #fd8c88 60%), radial-gradient(1200px 600px at 10% 10%, rgba(7, 7, 7, 0.02), transparent);
+  color:var(--muted);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+/* Layout */
+.stage{width:100%;max-width:1100px;margin:auto;position:relative}
+.header{text-align:center;margin-bottom: 10px}
+.typewriter{font-size:2rem;line-height:1.1;margin:0;color:#5c5959;letter-spacing: 3px}
+.cursor{display:inline-block;opacity:1;margin-left:4px;animation:blink 1s step-end infinite;color:#ffb300}
+@keyframes blink{50%{opacity:0}}
+
+.center{display:flex;align-items:center;justify-content:center;height:50vh;position:relative}
+
+/* Cake */
+#cake-wrap{position:relative;z-index:2}
+.cake{width:360px;max-width:50vw;margin:0 auto;position:relative}
+.cake-plate{height:10px;background:linear-gradient(180deg,#60616360,#dfe9ff);border-radius:50%;margin-top:8px;box-shadow:0 6px 20px rgba(0,0,0,0.35)}
+.cake-body{background:linear-gradient(180deg,#ff9fb1,#ff7ba7);height:109px;border-radius:0 0 18px 18px;position:relative;overflow:visible;box-shadow:0 12px 30px rgba(0,0,0,0.35)}
+.cake-top{height:40px;background:linear-gradient(1800deg,#ffccd8,#ffeff6);border-radius:19px 18px 0 0;position:relative;top:0}
+.icing{position:absolute;top:-36px;left:10px;right:10px;height:13px;background:linear-gradient(180deg,#fff7e6,#fff1d6);border-radius:12px;box-shadow:inset 0 -4px 0 rgba(238, 7, 7, 0.315)}
+.candles{position:absolute;top:-100px;left:50%;transform:translateX(-50%);display:flex;gap:12px}
+.candle{width:46px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;cursor:pointer;outline:none}
+.candle .wax{
+  margin-top:-2px;
+  background:linear-gradient(180deg,#4a73f8,#ff0000);
+  width:34px;height:60px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#faf6f7;font-weight:709;font-size:1.1rem;box-shadow:inset 0 -4px 0 rgba(3, 3, 3, 0.205)
+}
+.flame{width:11px;height:20px;background:linear-gradient(180deg,#ffe600,#ff6a00c4,#ffffff);border-radius:50% 50% 40% 40%;margin-bottom:6px;box-shadow:0 6px 18px rgba(255, 119, 0, 0.322);position:relative}
+.candle:focus{transform:translateY(-4px) scale(1.02)}
+.candle.extinguished .flame{display:none}
+.candle .smoke{position:absolute;top:-22px;opacity:0;pointer-events:none}
+
+/* Envelope */
+.envelope{position:absolute;left:50%;transform:translateX(-50%);bottom:33%;z-index:5;border:0;background:transparent;padding:0;cursor:pointer}
+.envelope-body{width:160px;height:100px;background:linear-gradient(180deg,#fdfdfd,#ff9a02);border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,0.35);position:relative;overflow:visible}
+.envelope-flap{position:absolute;top:-26px;left:8px;right:8px;height:56px;background:linear-gradient(180deg,#e8f0ff,#dbe8ff);transform:skewY(-6deg);border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,0.15)}
+.hidden{display:none !important}
+
+/* Card Modal */
+.card-modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(to bottom, rgba(14, 55, 240, 0.6), rgba(2,6,23,0.8));z-index:20}
+.card-content{width:min(640px,92%);background:var(--card);color:#050505;border-radius:20px;padding:20px 160px;box-shadow:0 20px 50px rgba(82, 21, 21, 0.897);position:relative}
+.card-text p{margin:0 0 12px;font-size:1.08rem;line-height:1.50}
+.close{position:absolute;right:10px;top:10px;background:transparent;border:0;font-size:1.1rem;cursor:pointer}
+
+/* Confetti canvas covers whole area */
+#confetti-canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:10}
+
+/* Balloons */
+#balloon-area{position:fixed;left:0;right:0;bottom:0;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.balloon{
+  position:absolute;
+  bottom:-150px;
+  width:59px;height:70px;border-radius:50% 50% 40% 45%;
+  display:flex;align-items:center;justify-content:center;font-weight:600;
+  transform-origin:center bottom;box-shadow:0 8px 20px rgba(8, 8, 8, 0.397);
+  animation-name:rise;animation-timing-function:linear;animation-iteration-count:infinite;
+}
+.balloon:after{
+  content:"";position:absolute;bottom:-20px;left:50%;width:3px;height:30px;background:rgba(255, 255, 255, 0.253);transform:translateX(-50%);border-radius:2px;
+}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(-1deg);opacity:0}
+  10%{opacity:1}
+  100%{transform:translateY(-150vh) rotate(100deg);opacity:1}
+}
+
+/* small responsive tweaks */
+@media (max-width:520px){
+  .cake{width:260px}
+  .typewriter{font-size:1.4rem}
+  .balloon{width:44px;height:56px}
+}

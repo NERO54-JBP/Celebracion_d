@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Celebración — Feliz cumpleaños</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <header class="header">
+      <h1 class="typewriter"><span id="type-text"></span><span class="cursor">|</span></h1>
+    </header>
+
+    <main class="center">
+      <div id="cake-wrap">
+        <div class="cake">
+          <div class="cake-top"></div>
+          <div class="cake-body">
+            <div class="icing"></div>
+            <div class="candles">
+              <div class="candle" data-number="1" id="candle-1" tabindex="0" role="button" aria-label="Vela 1">
+                <div class="flame"></div>
+                <div class="wax">1</div>
+              </div>
+              <div class="candle" data-number="9" id="candle-9" tabindex="0" role="button" aria-label="Vela 9">
+                <div class="flame"></div>
+                <div class="wax">9</div>
+              </div>
+            </div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+
+      <canvas id="confetti-canvas"></canvas>
+
+      <button id="envelope" class="envelope hidden" aria-hidden="true" title="Abrir sobre">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+        </div>
+      </button>
+
+      <div id="card-modal" class="card-modal hidden" role="dialog" aria-modal="true" aria-labelledby="card-title">
+        <div class="card-content">
+          <button id="close-card" class="close" aria-label="Cerrar carta">✕</button>
+          <div class="card-text" id="card-title">
+            <p>Feliz cumpleaños Nieves 🎂🎉🎁</p>
+            <p>Te deseo 24 horas de celebración, aunque te mereces mucho más. Espero que tu día esté lleno de risas, pastel y, por supuesto, regalos😝.</p>
+            <p>Recuerda: que te quiero un montón ññ (aunque a veces un poco despistada! 😜). Espero q con estos 19 años que cumples, por fin crezcas pulguita.</p>
+            <p>Con cariño, 
+                <p></p>
+                Javier</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <div id="balloon-area" aria-hidden="true"></div>
+
+    <footer class="footer">
+      <small>🎉2006/10/27👏😘</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
